@@ -17,7 +17,7 @@ Reglas de escritura de código limpio para cualquier proyecto, con ejemplos de e
 
 ### Un nombre dice qué es o qué hace, con palabras del dominio y sin abreviaturas
 
-Las clases, los atributos y las variables llevan sustantivos. Los métodos llevan verbos. Los booleanos empiezan con `is` o `has`. Un número o un texto del negocio también lleva nombre: va en una constante.
+Las clases, los atributos y las variables llevan sustantivos. Los métodos llevan verbos. La excepción son los métodos que solo crean y devuelven un objeto, como un método `@Bean` o un método de test que arma un token, que llevan el nombre de lo que devuelven. Los booleanos empiezan con `is` o `has`. Un número o un texto del negocio también lleva nombre: va en una constante.
 
 ```java
 public BigDecimal calculate(BigDecimal dailyRate, long days) {
