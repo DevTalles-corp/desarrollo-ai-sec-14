@@ -2,6 +2,7 @@ package com.devtalles.rental.rental;
 
 import com.devtalles.rental.TestcontainersConfiguration;
 import com.devtalles.rental.rental.repository.RentalRepository;
+import com.devtalles.rental.shared.security.Roles;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -214,7 +215,7 @@ class RentalScenarioTests {
 	}
 
 	private JwtRequestPostProcessor adminToken() {
-		return jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"));
+		return jwt().authorities(new SimpleGrantedAuthority(Roles.ADMIN_AUTHORITY));
 	}
 
 	private String rentalRequest(Long equipmentId, LocalDate startDate, LocalDate endDate) {

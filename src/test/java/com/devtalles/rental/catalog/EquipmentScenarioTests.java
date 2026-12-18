@@ -2,6 +2,7 @@ package com.devtalles.rental.catalog;
 
 import com.devtalles.rental.TestcontainersConfiguration;
 import com.devtalles.rental.catalog.repository.EquipmentRepository;
+import com.devtalles.rental.shared.security.Roles;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -198,6 +199,6 @@ class EquipmentScenarioTests {
 	}
 
 	private JwtRequestPostProcessor adminToken() {
-		return jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"));
+		return jwt().authorities(new SimpleGrantedAuthority(Roles.ADMIN_AUTHORITY));
 	}
 }
